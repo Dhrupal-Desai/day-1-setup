@@ -25,7 +25,12 @@ for (const product of inventory) {
     lowStockCount++;
   }
 }
+const normalStockCount = inventory.length - lowStockCount;
 
 console.log("===== STOCK CHECK COMPLETED =====");
 
 console.log(`Total low-stock products: ${lowStockCount}`);
+
+console.log(`Total products: ${inventory.length}`);
+console.log(`Low-stock products: ${lowStockCount}`);
+console.log(`Normal-stock products: ${normalStockCount}`);
