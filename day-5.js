@@ -9,6 +9,7 @@ const inventory = [
 ];
 let totalInventoryValue = 0;
 const discountPercentage = 10;
+let totalDiscountedInventoryValue = 0;
 
 // Function to display product information
 const displayProduct = (name, price, quantity) => {
@@ -20,8 +21,7 @@ const displayProduct = (name, price, quantity) => {
 
 // Function to calculate total inventory value
 const calculateInventoryValue = (price, quantity) => {
-  let productValue = price * quantity;
-  return productValue;
+  return price * quantity;
 };
 
 // Function to check stock status
@@ -51,13 +51,18 @@ for (const product of inventory) {
 
   const totalValue = calculateInventoryValue(productPrice, productQuantity);
   totalInventoryValue += totalValue;
+
+  const discountedPrice = calculateDiscount(productPrice, discountPercentage);
+  const discountedTotal = discountedPrice * productQuantity;
+  totalDiscountedInventoryValue += discountedTotal;
   const stockStatus = checkStockStatus(productQuantity);
 
   // Display final results
   console.log(`Total Inventory Value: $${totalValue}`);
   console.log(`Stock Status: ${stockStatus}`);
-  console.log(
-    `Discounted Price: $${calculateDiscount(productPrice, discountPercentage)}`,
-  );
+  console.log(`Discounted Price: $${discountedPrice}`);
 }
 console.log(`Total Inventory Value: $${totalInventoryValue}`);
+console.log(
+  `Total Discounted Inventory Value: $${totalDiscountedInventoryValue}`,
+);
